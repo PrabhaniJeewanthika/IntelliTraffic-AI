@@ -6,6 +6,7 @@ from decimal import Decimal
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from trafficai.config import ViolationType as Kind
+from trafficai.demo_scene import DEMO_SCENE
 
 from app.core.security import hash_password
 from app.models import (
@@ -95,8 +96,6 @@ def seed_demo(db: Session, password: str | None = None) -> str | None:
 
     Returns the shared password, or None when the demo data already exists.
     """
-    from trafficai.synthetic import DEMO_SCENE
-
     if db.scalar(select(User.id).where(User.email == DEMO_USERS[0][0])):
         return None
     password = password or secrets.token_urlsafe(12)

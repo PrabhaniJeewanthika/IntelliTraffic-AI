@@ -11,8 +11,10 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from trafficai.config import SceneConfig
+from trafficai.demo_scene import DEMO_SCENE
 from trafficai.types import Detection
+
+__all__ = ["DEMO_ACTORS", "DEMO_SCENE", "Actor", "SyntheticDetector", "write_video"]
 
 WIDTH, HEIGHT, FPS = 1280, 720, 25
 PIXELS_PER_METRE = 20  # a flat, top-down style road: 64 m x 36 m
@@ -58,22 +60,6 @@ DEMO_ACTORS = (
 )
 DEMO_SECONDS = 14.0
 _RED_FROM, _RED_UNTIL = 4.0, 6.5
-
-DEMO_SCENE = SceneConfig.model_validate(
-    {
-        "calibration": {
-            "image_points": [[0, 0], [1, 0], [1, 1], [0, 1]],
-            "world_points": [[0, 0], [64, 0], [64, 36], [0, 36]],
-        },
-        "speed_limit_kmh": 50,
-        "stop_line": [[0.75, 0.38], [0.75, 0.55]],
-        "signal_roi": [0.94, 0.02, 0.985, 0.17],
-        "permitted_direction": [1, 0],
-        "no_parking_zones": [[[0.6, 0.78], [0.98, 0.78], [0.98, 0.99], [0.6, 0.99]]],
-        "parking_seconds": 10,
-        "solid_lane_lines": [],
-    }
-)
 
 
 def _draw(seconds: float, actors: tuple[Actor, ...]) -> np.ndarray:
