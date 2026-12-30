@@ -253,7 +253,10 @@ export function FinePage() {
             </section>
           )}
         </div>
-        <section aria-label="Details" className="space-y-5 rounded-md bg-white p-5">
+        <section
+          aria-label="Details"
+          className="space-y-5 rounded-md bg-white p-5 max-xl:order-first"
+        >
           <Plate number={data.violation.vehicle?.registration_number} size="lg" />
           <p className="text-3xl font-semibold tabular-nums">{formatMoney(data.amount)}</p>
           <Facts
