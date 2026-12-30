@@ -157,26 +157,11 @@ function Case({ id }: { id: number }) {
   };
 
   return (
-    <article className="grid items-start gap-8 2xl:grid-cols-[minmax(0,1fr)_22rem]">
+    <article className="grid items-start gap-6 2xl:grid-cols-[minmax(0,1fr)_22rem] 2xl:grid-rows-[auto_1fr] 2xl:gap-x-8">
       <div className="min-w-0">
         <EvidenceViewer items={item.evidence} />
-        <div className="mt-6 rounded-md bg-white p-5">
-          <Facts
-            items={[
-              ["Time", formatDateTime(item.detected_at)],
-              ["Place", `${item.location} (${item.camera.code})`],
-              ["Vehicle seen", humanise(item.detected_vehicle_type)],
-              ...Object.entries(item.measurements).map(([key, value]): [string, string] => {
-                const [name, unit] = measurementNames[key] ?? [humanise(key), ""];
-                return [name, `${value} ${unit}`];
-              }),
-              ["AI confidence", formatPercent(item.confidence_score)],
-              ["Detection model", item.model_info.detector ?? "Not recorded"],
-            ]}
-          />
-        </div>
       </div>
-      <section aria-label="Decision" className="space-y-5">
+      <section aria-label="Decision" className="space-y-5 2xl:row-span-2">
         <h2 className="text-2xl font-semibold">{item.violation_type.name}</h2>
         <div>
           <Plate number={item.vehicle?.registration_number ?? item.plate_text} size="lg" />
@@ -235,6 +220,21 @@ function Case({ id }: { id: number }) {
           </div>
         )}
       </section>
+      <div className="rounded-md bg-white p-5">
+        <Facts
+          items={[
+            ["Time", formatDateTime(item.detected_at)],
+            ["Place", `${item.location} (${item.camera.code})`],
+            ["Vehicle seen", humanise(item.detected_vehicle_type)],
+            ...Object.entries(item.measurements).map(([key, value]): [string, string] => {
+              const [name, unit] = measurementNames[key] ?? [humanise(key), ""];
+              return [name, `${value} ${unit}`];
+            }),
+            ["AI confidence", formatPercent(item.confidence_score)],
+            ["Detection model", item.model_info.detector ?? "Not recorded"],
+          ]}
+        />
+      </div>
     </article>
   );
 }
