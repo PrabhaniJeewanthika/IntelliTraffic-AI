@@ -53,7 +53,7 @@ class Settings(BaseSettings):
 
     # Detection engine
     detector: Literal["yolo", "synthetic"] = "yolo"
-    yolo_weights: Path = BACKEND_DIR / "var" / "models" / "yolo11n.pt"
+    yolo_weights: Path = BACKEND_DIR / "var" / "models" / "yolo11n.onnx"
     plate_weights: Path | None = None
     helmet_weights: Path | None = None
     seat_belt_weights: Path | None = None
