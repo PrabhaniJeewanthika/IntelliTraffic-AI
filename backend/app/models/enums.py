@@ -25,6 +25,7 @@ class ClaimStatus(StrEnum):
     PENDING = "PENDING"
     VERIFIED = "VERIFIED"
     REJECTED = "REJECTED"
+    ENDED = "ENDED"  # replaced by a newer verified owner
 
 
 class IdentificationStatus(StrEnum):
