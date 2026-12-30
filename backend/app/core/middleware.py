@@ -1,4 +1,5 @@
 from starlette.datastructures import MutableHeaders
+from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 _HEADERS = {
@@ -37,3 +38,31 @@ class SecurityHeadersMiddleware:
             await send(message)
 
         await self.app(scope, receive, send_with_headers)
+
+
+class BodyLimitMiddleware:
+    """Stops oversized requests while they arrive, before they are stored."""
+
+    def __init__(self, app: ASGIApp, limit: int, upload_path: str, upload_limit: int) -> None:
+        self.app = app
+        self.limit = limit
+        self.upload_path = upload_path
+        self.upload_limit = upload_limit
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        limit = self.upload_limit if scope["path"] == self.upload_path else self.limit
+        received = 0
+
+        async def limited_receive() -> Message:
+            nonlocal received
+            message = await receive()
+            if message["type"] == "http.request":
+                received += len(message.get("body", b""))
+                if received > limit:
+                    raise HTTPException(413, "The request is too large.")
+            return message
+
+        await self.app(scope, limited_receive, send)
