@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "@fontsource/barlow/latin-400.css";
+@import "@fontsource/barlow/latin-500.css";
+@import "@fontsource/barlow/latin-600.css";
+@import "@fontsource/barlow-condensed/latin-600.css";
+
+/* Colours come from the road: sign blue, plate yellow, signal red and green. */
+@theme {
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-plate: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --color-sign: #0a3a78;
+  --color-sign-deep: #072b5a;
+  --color-plate: #f6c416;
+  --color-ink: #17202b;
+  --color-muted: #55616f;
+  --color-line: #d3dae2;
+  --color-road: #eaeef2;
+  --color-stop: #b3211b;
+  --color-go: #17693f;
+  --color-wait: #855600;
+}
+
+@layer base {
+  body {
+    @apply bg-road font-sans text-ink antialiased;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sign);
+    outline-offset: 2px;
+  }
+  .on-sign :focus-visible {
+    outline-color: var(--color-plate);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
