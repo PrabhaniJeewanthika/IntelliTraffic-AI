@@ -7,6 +7,8 @@ name = "intellitraffic-backend"
 version = "0.1.0"
 description = "REST API and worker for IntelliTraffic AI"
 requires-python = ">=3.11"
+# Also needs the local `trafficai` package: `pip install -e ../ai_engine`. It is left
+# out here so pip never looks for that name on PyPI.
 dependencies = [
   "fastapi>=0.115",
   "uvicorn[standard]>=0.30",
@@ -20,7 +22,6 @@ dependencies = [
   "python-multipart>=0.0.18",
   "email-validator>=2.2",
   "reportlab>=4.2",
-  "trafficai",
 ]
 
 [project.optional-dependencies]
