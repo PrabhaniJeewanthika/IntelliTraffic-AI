@@ -48,8 +48,10 @@ def init_db(demo: bool) -> None:
                 raise SystemExit("Demo accounts are not allowed in production.")
             password = seed_demo(db)
             if password:
-                print("Demo accounts:", ", ".join(u[0] for u in DEMO_USERS))
-                print("Password for all of them:", password)
+                note = settings.data_dir / "demo-accounts.txt"
+                emails = "\n".join(u[0] for u in DEMO_USERS)
+                note.write_text(f"{emails}\nPassword for all: {password}\n", encoding="utf-8")
+                print(f"Demo accounts and their password are in {note}")
             else:
                 print("Demo data already exists.")
     print("Database is ready.")
