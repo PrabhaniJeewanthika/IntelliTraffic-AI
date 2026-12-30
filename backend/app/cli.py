@@ -21,7 +21,10 @@ def init_env() -> None:
         f"EVIDENCE_KEY={base64.b64encode(secrets.token_bytes(32)).decode()}\n"
         f"PAYMENT_WEBHOOK_SECRET={secrets.token_urlsafe(48)}\n"
         "# yolo needs model weights, synthetic only understands the demo video.\n"
-        "DETECTOR=synthetic\n",
+        "DETECTOR=synthetic\n"
+        "# Used by docker compose only.\n"
+        f"MYSQL_PASSWORD={secrets.token_hex(24)}\n"
+        f"MYSQL_ROOT_PASSWORD={secrets.token_hex(24)}\n",
         encoding="utf-8",
     )
     ENV_FILE.chmod(0o600)
