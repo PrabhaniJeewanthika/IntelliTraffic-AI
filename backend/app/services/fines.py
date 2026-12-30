@@ -38,7 +38,9 @@ def find_rule(db: Session, violation: Violation) -> FineRule:
         .limit(1)
     )
     if rule is None:
-        raise Unprocessable("There is no active fine rule for this violation. Ask an administrator.")
+        raise Unprocessable(
+            "There is no active fine rule for this violation. Ask an administrator."
+        )
     return rule
 
 
