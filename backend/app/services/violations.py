@@ -9,7 +9,9 @@ from app.models.enums import IdentificationStatus, RegistrationStatus, ReviewSta
 from app.services import audit, fines
 
 
-def _claim(db: Session, violation: Violation, officer: User, status: ReviewStatus, note: str | None):
+def _claim(
+    db: Session, violation: Violation, officer: User, status: ReviewStatus, note: str | None
+):
     """Only one officer can decide a violation, even if two press at once."""
     changed = db.execute(
         update(Violation)
@@ -34,7 +36,9 @@ def approve(
     if number:
         _confirm_vehicle(db, violation, officer, number)
     elif violation.identification_status != IdentificationStatus.REGISTERED:
-        raise Unprocessable("Enter the registration number you see in the evidence to approve this.")
+        raise Unprocessable(
+            "Enter the registration number you see in the evidence to approve this."
+        )
     _claim(db, violation, officer, ReviewStatus.APPROVED, note)
     fine = fines.issue(db, violation, officer)
     audit.record(db, officer.id, "violation.approved", "violation", violation.id, fine_id=fine.id)
