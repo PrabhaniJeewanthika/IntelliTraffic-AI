@@ -68,10 +68,11 @@ function JobRow({ job }: { job: Job }) {
       {job.summary && (
         <>
           <p className="mt-3">
-            {job.summary.violations} {job.summary.violations === 1 ? "violation" : "violations"} by{" "}
+            {job.summary.violations} {job.summary.violations === 1 ? "violation" : "violations"} found.
+            Vehicles seen:{" "}
             {Object.entries(job.summary.vehicles)
               .map(([type, count]) => `${count} ${humanise(type).toLowerCase()}`)
-              .join(", ") || "no vehicles"}
+              .join(", ") || "none"}
             . {job.summary.video_seconds} s of video took {job.summary.processing_seconds} s.
           </p>
           {inactive.length > 0 && (
