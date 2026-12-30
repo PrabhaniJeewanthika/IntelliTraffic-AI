@@ -1,0 +1,66 @@
+# cd backend && python -m app.cli init-env   (once)
+# docker compose --env-file backend/.env up --build
+name: intellitraffic
+
+x-backend: &backend
+  env_file: backend/.env
+  environment: &environment
+    DATABASE_URL: mysql+pymysql://intellitraffic:${MYSQL_PASSWORD:?run init-env first}@db/intellitraffic?charset=utf8mb4
+  volumes: [evidence:/srv/backend/var]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  restart: unless-stopped
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: intellitraffic
+      MYSQL_USER: intellitraffic
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes: [database:/var/lib/mysql]
+    networks: [internal]
+    healthcheck:
+      # Over TCP: the temporary server used for first setup has no TCP port.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uintellitraffic -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
+
+  migrate:
+    <<: *backend
+    build: { context: ., dockerfile: backend/Dockerfile, target: api }
+    command: ["python", "-m", "app.cli", "init-db"]
+    networks: [internal]
+    depends_on: { db: { condition: service_healthy } }
+    restart: "no"
+
+  api:
+    <<: *backend
+    build: { context: ., dockerfile: backend/Dockerfile, target: api }
+    networks: [internal, public]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+  worker:
+    <<: *backend
+    build: { context: ., dockerfile: backend/Dockerfile, target: worker }
+    # The public network is only needed to reach a mail server.
+    networks: [internal, public]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+  web:
+    build: frontend
+    # Put a TLS proxy in front before opening this to a network.
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [public]
+    depends_on: { api: { condition: service_healthy } }
+    restart: unless-stopped
+
+networks:
+  internal: { internal: true }
+  public: {}
+
+volumes:
+  database:
+  evidence:
