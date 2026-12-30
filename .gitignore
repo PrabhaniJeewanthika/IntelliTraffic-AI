@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Node
+node_modules/
+
+# Secrets and local data
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+/var/
+backend/var/
+
+# Models, datasets and videos are never committed
+*.pt
+*.onnx
+*.engine
+datasets/
+runs/
+*.mp4
+*.webm
+*.avi
+
+.idea/
+.vscode/
+.claude/
+.DS_Store
